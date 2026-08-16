@@ -26,3 +26,13 @@ php artisan env
 cat .env
 php artisan tinker
 exit
+php artisan install:api
+php artisan make:controller HealthController
+php artisan optimize: clear
+php artisan optimize:clear
+php artisan route:list
+php artisan optimize:clear
+php artisan optimize
+php artisan route:list
+composer require filament/filament
+exit

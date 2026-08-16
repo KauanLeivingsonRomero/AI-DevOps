@@ -27,6 +27,8 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && npm install -g npm@latest \
     && rm -rf /var/lib/apt/lists/*
 
+RUN git config --system --add safe.directory /var/www
+
 USER www-data
 
 WORKDIR /var/www
