@@ -1,0 +1,9 @@
+Redis::set('test', 'AI DevOps');
+Redis::set('test', 'AI DevOps');
+exit
+Redis::set('test', 'AI DevOps');
+Redis::get('test');
+use Illuminate\Support\Facades\Redis;
+Redis::set('test', 'AI DevOps');
+Redis::get('test');
+exit

@@ -1,0 +1,46 @@
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - ai-devops
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ai_devops
+      POSTGRES_USER: ai_devops
+      POSTGRES_PASSWORD: ai_devops
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_devops -d ai_devops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ai-devops
+
+  redis:
+    image: redis:8-alpine
+    networks:
+      - ai-devops
+
+networks:
+  ai-devops:
+    external: true
+
+volumes:
+  postgres_data:
