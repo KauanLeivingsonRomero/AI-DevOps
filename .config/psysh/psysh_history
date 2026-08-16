@@ -11,3 +11,22 @@ exit
 php artisan make:class Services/AgentTokenService
 php artisan make:
 exit
+$metric = $server->metrics()->create([
+    'cpu_percent' => 42.5,
+    'memory_percent' => 68.2,
+    'disk_percent' => 51.7,
+    'load_1m' => 1.24,
+    'recorded_at' => now(),
+]);
+$server = \App\Models\Server::first();
+$metric = $server->metrics()->create([
+    'cpu_percent' => 42.5,
+    'memory_percent' => 68.2,
+    'disk_percent' => 51.7,
+    'load_1m' => 1.24,
+    'recorded_at' => now(),
+]);
+$server->metrics()->latest('recorded_at')->first();
+exit
+\App\Models\ServerMetric::latest()->first();
+exit

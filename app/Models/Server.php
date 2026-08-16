@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Server extends Model
 {
@@ -12,6 +13,7 @@ class Server extends Model
         'name',
         'hostname',
         'ip_address',
+        'cpu_cores',
         'status',
         'last_seen_at',
         'agent_token_hash',
@@ -21,11 +23,17 @@ class Server extends Model
     {
         return [
             'last_seen_at' => 'datetime',
+            'cpu_cores' => 'integer',
         ];
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function metrics(): HasMany
+    {
+        return $this->hasMany(ServerMetric::class);
     }
 }

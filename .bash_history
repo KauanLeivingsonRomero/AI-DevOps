@@ -51,3 +51,8 @@ php artisan make:class Services/AgentTokenService
 php artisan make:middleware AuthenticateAgent
 php artisan make:controller Api/Agent/HeartbeatController
 exit
+php artisan make:model ServerMetric -m
+php artisan migrate
+php artisan tinker
+php artisan make:controller Api/Agent/MetricsController
+exit
