@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use AiDevOps\Agent\Agent;
+
+$agent = new Agent();
+
+$command = $argv[1] ?? 'run';
+
+match ($command) {
+    'run' => $agent->runOnce(),
+    'daemon' => $agent->daemon(),
+    default => exit("Unknown command: {$command}\n"),
+};

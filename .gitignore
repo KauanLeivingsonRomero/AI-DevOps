@@ -28,3 +28,4 @@ Thumbs.db
 .bash_history
 .config
 .composer
+agent/.env

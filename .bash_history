@@ -56,3 +56,8 @@ php artisan migrate
 php artisan tinker
 php artisan make:controller Api/Agent/MetricsController
 exit
+php artisan tinker
+php artisan make:migration add_cpu_cores_to_servers_table --table=servers
+php artisan migrate
+php artisan route:list
+exit
