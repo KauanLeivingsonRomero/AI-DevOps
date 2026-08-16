@@ -7,6 +7,9 @@ services:
     working_dir: /var/www
     volumes:
       - .:/var/www
+    ports:
+      - "8000:8000"
+    command: php artisan serve --host=0.0.0.0 --port=8000
     depends_on:
       postgres:
         condition: service_healthy
@@ -14,6 +17,40 @@ services:
         condition: service_started
     networks:
       - ai-devops
+
+  queue:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    command: php artisan queue:work --sleep=3 --tries=3
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - ai-devops
+
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    command: php artisan schedule:work
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - ai-devops
+
 
   postgres:
     image: postgres:17-alpine
@@ -33,14 +70,17 @@ services:
     networks:
       - ai-devops
 
+
   redis:
     image: redis:8-alpine
     networks:
       - ai-devops
 
+
 networks:
   ai-devops:
     external: true
+
 
 volumes:
   postgres_data:
