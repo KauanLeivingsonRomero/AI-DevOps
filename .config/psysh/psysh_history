@@ -7,3 +7,7 @@ use Illuminate\Support\Facades\Redis;
 Redis::set('test', 'AI DevOps');
 Redis::get('test');
 exit
+\App\Models\Server::first()->agent_token_hash;
+php artisan make:class Services/AgentTokenService
+php artisan make:
+exit
